@@ -332,7 +332,29 @@
   a.btn:focus-visible, .navlinks a:focus-visible{outline:1px solid var(--accent); outline-offset:4px;}
 
   @media (max-width: 860px){
-    .navlinks{display:none;}
+    .navlinks{
+      display:none;
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; gap:0;
+      padding:10px 24px 18px;
+      background:rgba(10,10,10,0.98);
+      border-bottom:1px solid var(--border);
+      backdrop-filter:blur(14px);
+    }
+    .navlinks.is-open{display:flex;}
+    .navlinks a{padding:13px 0; border-bottom:1px solid var(--border);}
+    .navlinks a:last-child{border-bottom:0;}
+    .nav-toggle{
+      display:flex; width:44px; height:44px;
+      align-items:center; justify-content:center; flex-direction:column;
+      gap:5px; border:1px solid var(--border-strong);
+      border-radius:3px; background:transparent; color:var(--text);
+      cursor:pointer; flex-shrink:0;
+    }
+    .nav-toggle span{display:block; width:18px; height:1.5px; background:currentColor; transition:transform .2s ease, opacity .2s ease;}
+    .nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(6.5px) rotate(45deg);}
+    .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+    .nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6.5px) rotate(-45deg);}
     .about-grid, .contact-top{grid-template-columns:1fr; gap:40px;}
     .project, .project:nth-child(even) .p-visual, .project:nth-child(even) .p-text{grid-template-columns:1fr; order:0;}
     .project{grid-template-columns:1fr;}
@@ -340,6 +362,63 @@
     section{padding:80px 0;}
     .hero-cta{bottom:28px;}
     .btn{padding:12px 20px; font-size:12px;}
+  }
+
+  /* ---------- SMALL-SCREEN REFINEMENTS ---------- */
+  @media (max-width: 600px){
+    :root{--nav-h:64px;}
+    .wrap{padding-left:20px; padding-right:20px;}
+    .hero{height:auto; min-height:680px; max-height:none;}
+    #tsparticles-hero{width:100%; opacity:.7;}
+    .hero-bgtext{top:18%; font-size:clamp(58px,20vw,108px);}
+    .hero-portrait-wrap{
+      width:100%; height:70%; right:-10%; bottom:0;
+      opacity:.48; justify-content:flex-end;
+    }
+    .hero-portrait{height:100%; max-width:110%;}
+    .hero-inner{bottom:7%; padding:0 20px;}
+    .hero-name{font-size:clamp(42px,12vw,72px); margin-bottom:12px;}
+    .hi-text{font-size:20px;}
+    .hero-tag{font-size:12px; letter-spacing:.16em; margin-bottom:24px;}
+    .hero-divider{width:52%;}
+    .btn-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%;}
+    .btn{display:flex; align-items:center; justify-content:center; min-height:46px; padding:10px 9px; font-size:10px; letter-spacing:.06em; text-align:center;}
+    section{padding:64px 0;}
+    h2.section-title{font-size:clamp(29px,8vw,38px); margin-bottom:34px;}
+    .about-photo{max-width:420px; margin:0 auto;}
+    .about-text p{font-size:15px; margin-bottom:16px;}
+    .meta-row{display:grid; grid-template-columns:1fr 1fr; gap:22px 16px; margin-top:28px;}
+    .meta-item .v{font-size:13px;}
+    .skill-group{margin-bottom:30px;}
+    .pills{gap:8px;}
+    .pill{font-size:12px; padding:8px 12px;}
+    .project{gap:26px; padding:42px 0;}
+    .p-visual{aspect-ratio:16/10;}
+    .p-text h3{font-size:22px; margin-bottom:14px;}
+    .p-block .v{font-size:14px;}
+    .p-stack{gap:6px;}
+    .p-stack span{font-size:11px; padding:5px 9px;}
+    .p-links{gap:9px;}
+    .p-links a{flex:1 1 auto; text-align:center; padding:11px 10px; font-size:10px;}
+    .timeline{padding-left:26px;}
+    .t-item::before{left:-31px;}
+    .t-role{font-size:17px;}
+    .t-item ul{font-size:14px;}
+    .edu-card{padding:24px 20px;}
+    .edu-card .deg{font-size:17px;}
+    footer{padding:72px 0 32px;}
+    .contact-top{gap:36px; margin-bottom:54px;}
+    .contact-big{font-size:clamp(32px,9vw,44px);}
+    .contact-list{gap:18px;}
+    .c-row{align-items:flex-start; gap:8px; flex-wrap:wrap;}
+    .c-row .v{font-size:13px; overflow-wrap:anywhere;}
+    .foot-bottom{font-size:11px; padding-top:24px;}
+  }
+
+  @media (max-width: 360px){
+    .hero{min-height:720px;}
+    .btn-row{grid-template-columns:1fr;}
+    .meta-row{grid-template-columns:1fr;}
   }
 
   /* ---------- SITE-WIDE PARTICLE FIELD ---------- */
@@ -385,7 +464,7 @@
 <nav>
   <div class="wrap">
     <div class="brand"><span class="brand-mark" data-cfg="brandInitial">N</span> <span data-cfg="brandName">NITHISH&nbsp;D</span></div>
-    <div class="navlinks">
+    <div class="navlinks" id="primary-navigation">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
@@ -393,6 +472,9 @@
       <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="#contact">Contact</a>
     </div>
+    <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
@@ -1151,6 +1233,39 @@
   }
   requestAnimationFrame(loop);
 })();
+  // Accessible mobile navigation. Desktop navigation remains unchanged.
+  (function(){
+    var toggle = document.querySelector('.nav-toggle');
+    var menu = document.getElementById('primary-navigation');
+    if (!toggle || !menu) return;
+
+    function closeMenu(){
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      menu.classList.remove('is-open');
+    }
+
+    toggle.addEventListener('click', function(){
+      var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+      menu.classList.toggle('is-open', !isOpen);
+    });
+
+    menu.addEventListener('click', function(e){
+      if (e.target.closest('a')) closeMenu();
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    document.addEventListener('click', function(e){
+      if (!menu.contains(e.target) && !toggle.contains(e.target)) closeMenu();
+    });
+
+    window.matchMedia('(min-width: 861px)').addEventListener('change', closeMenu);
+  })();
 </script>
 
 </body>
