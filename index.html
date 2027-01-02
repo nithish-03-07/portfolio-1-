@@ -455,6 +455,58 @@
   @media (max-width:860px), (hover:none), (pointer:coarse){
     .cursor-dot, .cursor-ring{ display:none; }
   }
+
+  
+  /* ---------- MOBILE-ONLY RESPONSIVE CORRECTIONS ----------
+     These overrides apply only below 600px. Desktop styles are untouched. */
+  @media (max-width:600px){
+    .hero{
+      height:min(680px, calc(100svh - var(--nav-h)));
+      min-height:600px;
+    }
+    .hero-bgtext{
+      font-size:clamp(42px, 15vw, 64px);
+      letter-spacing:0;
+      left:0;
+      right:0;
+      width:100%;
+    }
+    .hero-name{
+      font-size:clamp(40px, 11vw, 58px);
+    }
+    .hero-inner{
+      bottom:clamp(28px, 6%, 42px);
+    }
+    .hero-portrait-wrap{
+      width:90%;
+      right:-4%;
+      height:68%;
+      opacity:.55;
+    }
+    .about-grid,
+    .project,
+    .contact-top,
+    .about-grid > *,
+    .project > *,
+    .contact-top > *{
+      min-width:0;
+    }
+    .about-photo{width:100%;}
+    .about-text,
+    .p-text,
+    .contact-list{min-width:0;}
+    .c-row .v{
+      max-width:100%;
+      overflow-wrap:anywhere;
+      text-align:right;
+    }
+  }
+
+  @media (max-width:380px){
+    .hero-bgtext{font-size:clamp(38px, 13vw, 50px);}
+    .hero-name{font-size:40px;}
+  }
+
 </style>
 </head>
 <body>
