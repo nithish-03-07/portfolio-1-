@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
-<title>Nithish D — UI/UX Designer</title>
+<title>Nithish D — Creative Designer, Digital Marketer &amp; Video Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
 <style>
@@ -255,6 +255,24 @@
     transition:all .2s ease;
   }
   .pill:hover{border-color:var(--border-strong); color:var(--text); background:rgba(255,255,255,0.03);}
+
+  /* ---------- DIGITAL MARKETING & CREATIVE WORK ---------- */
+  .creative-grid,.channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+  .creative-card,.channel-card{border:1px solid var(--border);background:var(--card);padding:30px;}
+  .creative-card h3,.channel-card h3{font-size:22px;font-weight:600;margin:0 0 14px;letter-spacing:-.02em;}
+  .creative-card p,.channel-card p{color:var(--text-dim);font-size:14px;line-height:1.8;}
+  .creative-card .p-stack{margin-top:22px;}
+  .channel-showcase{margin-top:64px;}
+  .channel-showcase>.eyebrow{margin-bottom:22px;}
+  .channel-type{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin-bottom:12px;}
+  .channel-card a{display:inline-block;margin-top:22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--border-strong);padding-bottom:5px;}
+  .channel-note{font-size:11px;color:var(--text-faint);margin-top:14px;}
+  .portfolio-preview{width:100%;height:100%;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(255,255,255,.08),transparent 65%);text-align:center;padding:20px;}
+  .portfolio-preview span{font-size:11px;letter-spacing:.25em;color:var(--text-dim);}
+  .portfolio-preview strong{font-size:clamp(20px,3vw,34px);letter-spacing:.08em;font-weight:700;}
+  .portfolio-preview small{font-size:9px;letter-spacing:.18em;color:var(--text-faint);}
+  @media(max-width:860px){.creative-grid,.channel-grid{grid-template-columns:1fr;}}
+  @media(max-width:600px){.creative-card,.channel-card{padding:24px;} .channel-showcase{margin-top:44px;}}
 
   /* ---------- PROJECTS ---------- */
   .project{
@@ -606,6 +624,7 @@
     <div class="navlinks" id="primary-navigation">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
+      <a href="#creative">Creative Work</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -650,9 +669,9 @@
         <img src="assets/profile.png" alt="Nithish D headshot">
       </div>
       <div class="about-text">
-        <p>I'm a <strong>Computer Science graduate</strong> focused on UI/UX and front-end development — I design interfaces in Figma and then build them myself, so what ships stays close to what was designed.</p>
-        <p>My toolkit spans <strong>Figma, HTML, CSS, JavaScript and React</strong> on the front end, with <strong>Python, SQL and Node.js</strong> underneath for the parts that need real logic. I've also spent time with AI/ML fundamentals during an internship, which shapes how I think about data-driven interfaces.</p>
-        <p>I'm most interested in projects where design and engineering decisions affect each other — dashboards, portals, and tools that need to feel simple even when the underlying system isn't.</p>
+        <p>I'm a <strong>Computer Science graduate</strong> and creative professional interested in UI/UX design, digital marketing and video editing. I enjoy turning ideas into clear digital experiences — from designing interfaces and building websites to creating visual content for online audiences.</p>
+        <p>My creative toolkit includes <strong>Figma, Canva, CapCut, Picsart and Krita</strong>, along with AI-assisted image and video creation. I create posters, thumbnails, short-form videos and social media content, and continue developing my skills in content planning and digital promotion.</p>
+        <p>I also practise <strong>SEO</strong> on my own published portfolio website — working on page titles, descriptions, indexing and search visibility using Google Search Console. My SEO knowledge is foundational, and I'm improving it through hands-on work.</p>
         <div class="meta-row">
           <div class="meta-item"><div class="k">Based in</div><div class="v">Madurai, India</div></div>
           <div class="meta-item"><div class="k">Focus</div><div class="v">UI/UX &amp; Front-End</div></div>
@@ -708,6 +727,47 @@
         <div class="pill">Time Management</div>
         <div class="pill">Creativity</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+<section id="creative">
+  <div class="wrap">
+    <div class="eyebrow">Digital Marketing &amp; Creative Media</div>
+    <h2 class="section-title">Ideas shaped into content, visuals and reach.</h2>
+    <div class="creative-grid">
+      <article class="creative-card">
+        <div class="p-tag">Digital Marketing</div>
+        <h3>Content, SEO &amp; Social Media</h3>
+        <p>Foundational hands-on practice in keyword research, on-page SEO, meta titles and descriptions, Google Search Console, indexing, social media content planning, captions, hashtags and promotional ideas.</p>
+        <div class="p-stack"><span>SEO Basics</span><span>Google Search Console</span><span>Content Planning</span><span>Social Media</span></div>
+      </article>
+      <article class="creative-card">
+        <div class="p-tag">Video &amp; Graphic Creation</div>
+        <h3>Editing, Posters &amp; AI-Assisted Visuals</h3>
+        <p>Create and edit short-form videos, visual posters, thumbnails and social content. Explore AI-assisted image and video creation to develop concepts and storytelling.</p>
+        <div class="p-stack"><span>CapCut</span><span>Canva</span><span>Picsart</span><span>Krita</span><span>AI Image Creation</span><span>AI Video Creation</span></div>
+      </article>
+    </div>
+    <div class="channel-showcase">
+      <div class="eyebrow">My YouTube Channels</div>
+      <div class="channel-grid">
+        <article class="channel-card">
+          <div class="channel-type">Music &amp; Edits</div>
+          <h3>Melody Meter</h3>
+          <p>Short-form music content and creative edits.</p>
+          <a href="https://www.youtube.com/results?search_query=Melody+Meter" target="_blank" rel="noopener">Find channel on YouTube ↗</a>
+        </article>
+        <article class="channel-card">
+          <div class="channel-type">Stories &amp; Animation</div>
+          <h3>StoryBox</h3>
+          <p>Tamil storytelling, horror concepts and AI-assisted animation experiments.</p>
+          <a href="https://www.youtube.com/results?search_query=StoryBox+Tamil+animation" target="_blank" rel="noopener">Find channel on YouTube ↗</a>
+        </article>
+      </div>
+      <p class="channel-note">Channel search links are used until direct channel URLs are added.</p>
     </div>
   </div>
 </section>
@@ -799,6 +859,28 @@
         <div class="p-links">
           <a class="primary" href="https://e-learning-platform-intractive-home-eta.vercel.app/" target="_blank" rel="noopener">View Project</a>
           <a class="secondary" href="https://github.com/Nithish-03-07" target="_blank" rel="noopener" data-cfg="githubLink">Source Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="p-visual">
+        <span class="p-num">04</span>
+        <div class="portfolio-preview">
+          <span>NITHISH D</span>
+          <strong>CREATIVE PORTFOLIO</strong>
+          <small>DESIGN · BUILD · OPTIMISE</small>
+        </div>
+      </div>
+      <div class="p-text">
+        <div class="p-tag">Personal Website · Live</div>
+        <h3>My Portfolio Website</h3>
+        <div class="p-block"><div class="k">Built</div><div class="v">Designed, developed and independently published my personal portfolio to present my skills, projects and creative work.</div></div>
+        <div class="p-block"><div class="k">SEO Practice</div><div class="v">Worked on page titles, meta descriptions, responsive structure, Google Search Console verification, indexing requests and improving search visibility for my own website.</div></div>
+        <div class="p-stack"><span>UI/UX</span><span>HTML/CSS</span><span>Responsive Design</span><span>SEO Basics</span><span>Google Search Console</span></div>
+        <div class="p-links">
+          <a class="primary" href="https://portfolio-1-five-sepia.vercel.app/" target="_blank" rel="noopener">View Live Website</a>
+          <a class="secondary" href="https://github.com/Nithish-03-07/portfolio-1-" target="_blank" rel="noopener">Source Code</a>
         </div>
       </div>
     </div>
