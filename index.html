@@ -576,47 +576,22 @@
 
 
   
-  /* Mobile hero detail: add a restrained design-focused cue in the
-     open space below the PORTFOLIO wordmark. Desktop remains untouched. */
+  /* Mobile wordmark sizing: let PORTFOLIO fill the open upper area cleanly. */
   @media (max-width:600px){
-    .hero::before{
-      content:"DESIGN  /  BUILD  /  CREATE";
-      position:absolute;
-      z-index:2;
-      top:39%;
-      left:22px;
-      display:inline-flex;
-      align-items:center;
-      padding:9px 13px;
-      border:1px solid rgba(255,255,255,.16);
-      border-radius:2px;
-      background:rgba(255,255,255,.035);
-      color:rgba(255,255,255,.68);
-      font-size:9px;
-      font-weight:500;
-      letter-spacing:.2em;
-      line-height:1;
-      animation:heroCueIn .8s ease both;
+    .hero-bgtext{
+      top:20%;
+      left:0;
+      right:0;
+      width:100%;
+      font-size:clamp(58px,19vw,96px);
+      letter-spacing:0;
+      text-align:center;
+      white-space:nowrap;
+      transform:translateY(-52%);
     }
-    .hero::after{
-      content:"";
-      position:absolute;
-      z-index:2;
-      top:calc(39% + 34px);
-      left:22px;
-      width:34px;
-      height:1px;
-      background:linear-gradient(90deg,rgba(255,255,255,.55),transparent);
-      opacity:.8;
-    }
-  }
-  @keyframes heroCueIn{
-    from{opacity:0; transform:translateY(8px);}
-    to{opacity:1; transform:translateY(0);}
   }
   @media (max-width:380px){
-    .hero::before{left:18px; font-size:8px; letter-spacing:.16em;}
-    .hero::after{left:18px;}
+    .hero-bgtext{font-size:clamp(52px,18vw,68px);}
   }
 
 </style>
