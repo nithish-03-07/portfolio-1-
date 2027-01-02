@@ -507,6 +507,73 @@
     .hero-name{font-size:40px;}
   }
 
+
+  
+  /* Mobile landing-page refinement: hide only the hero portrait.
+     Desktop portrait and all desktop layout remain unchanged. */
+  @media (max-width:600px){
+    .hero-portrait-wrap{display:none;}
+    .hero{
+      height:auto;
+      min-height: min(620px, calc(100svh - var(--nav-h)));
+      max-height:none;
+    }
+    .hero-bgtext{
+      top:17%;
+      font-size:clamp(48px, 16vw, 76px);
+    }
+    .hero-inner{
+      position:absolute;
+      bottom:clamp(34px, 8%, 58px);
+      padding:0 22px;
+    }
+    .hi-text{margin-bottom:10px;}
+    .hero-name{
+      margin-bottom:18px;
+      line-height:1.05;
+    }
+    .hero-divider{margin-bottom:16px;}
+    .hero-tag{margin-bottom:30px;}
+    .btn-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      width:100%;
+    }
+    .btn{
+      min-height:50px;
+      padding:12px 10px;
+      line-height:1.35;
+    }
+    section{padding:58px 0;}
+    .eyebrow{margin-bottom:22px;}
+    h2.section-title{margin-bottom:30px;}
+    .about-grid{gap:30px;}
+    .about-text p{line-height:1.75; margin-bottom:18px;}
+    .meta-row{margin-top:30px; row-gap:24px;}
+    .skill-group{margin-bottom:34px;}
+    .project{gap:24px; padding:38px 0;}
+    .p-tag{margin-bottom:16px;}
+    .p-block{margin-bottom:18px;}
+    .p-links{margin-top:22px;}
+    .timeline{padding-left:28px;}
+    .t-item{padding-bottom:36px;}
+    .edu-card{padding:26px 22px;}
+    footer{padding:64px 0 30px;}
+    .contact-top{gap:32px; margin-bottom:48px;}
+    .contact-list{gap:20px;}
+    .c-row{padding-bottom:14px;}
+  }
+
+  @media (max-width:380px){
+    .hero{min-height:590px;}
+    .hero-inner{padding:0 18px; bottom:30px;}
+    .hero-bgtext{font-size:46px;}
+    .btn-row{grid-template-columns:1fr 1fr; gap:9px;}
+    .btn{font-size:9px; letter-spacing:.04em;}
+    section{padding:52px 0;}
+  }
+
 </style>
 </head>
 <body>
